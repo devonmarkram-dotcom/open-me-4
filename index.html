@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Catcher 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fcb69f, #ffdde1);
+        background-size: 400% 400%;
+        animation: bgShift 12s ease infinite;
+        position: relative;
+    }
+
+    @keyframes bgShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .message {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 26px;
+        color: white;
+        text-shadow: 0 0 10px rgba(255,255,255,0.7);
+        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 40px;
+        color: #ff4d6d;
+        animation: floatUp 4s linear forwards;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-120px); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="message" id="messageBox"></div>
+
+<script>
+    const messages = [
+        "Aww you caught one 💖",
+        "You're too fast 😳",
+        "Another one?? omg 😭💗",
+        "You have good reflexes 😼💘",
+        "Hehe got it 😍",
+        "You're kinda good at this 😏💞",
+        "Omg stop you're making me blush 😳💗",
+        "You really like hearts huh 😭💖",
+        "That one was sneaky but you got it 😼💘",
+        "You're unstoppable 😩💓",
+        "Awwww you're adorable 😭💗",
+        "You caught me again 😳💞",
+        "You're too smooth with it 😏💘",
+        "Another heart?? you're on fire 🔥💖",
+        "Hehe you got me 😳💗",
+        "You're making my heart melt 😭💞",
+        "You're actually cracked at this 😼💘",
+        "Stoppp you're too good 😩💗",
+        "You’re a heart‑catching pro 😍💖",
+        "I can’t escape you 😳💘"
+    ];
+
+    function showMessage() {
+        const box = document.getElementById("messageBox");
+        box.innerText = messages[Math.floor(Math.random() * messages.length)];
+        box.style.opacity = 1;
+
+        setTimeout(() => {
+            box.style.opacity = 0;
+        }, 1200);
+    }
+
+    function spawnHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+
+        // Random horizontal position
+        heart.style.left = Math.random() * (window.innerWidth - 50) + "px";
+
+        document.body.appendChild(heart);
+
+        // Tap/click to catch
+        heart.addEventListener("click", () => {
+            heart.remove();
+            showMessage();
+        });
+
+        // Remove when animation ends
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+
+    // Spawn hearts every 700ms
+    setInterval(spawnHeart, 700);
+</script>
+
+</body>
+</html>
